@@ -1,0 +1,106 @@
+---
+import { getCollection } from "astro:content";
+import Spread from "../../layouts/Spread.astro";
+import { readingTime } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const rt = readingTime(post.body);
+
+// prev / next
+const all = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = all.findIndex((p) => p.slug === post.slug);
+const newer = idx > 0 ? all[idx - 1] : null;
+const older = idx < all.length - 1 ? all[idx + 1] : null;
+---
+
+<Spread
+  title={post.data.title}
+  description={post.data.description}
+  headline={post.data.title.toUpperCase()}
+  credit="ASHWIN VISWATMULA"
+  date={post.data.date}
+  readingTime={rt}
+>
+  <Content />
+
+  <nav slot="footer" class="pager" aria-label="Post navigation">
+    {
+      newer ? (
+        <a href={`/writing/${newer.slug}/`} class="pager-link">
+          <span class="pager-label">Newer</span>
+          <span class="pager-title">{newer.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      older ? (
+        <a href={`/writing/${older.slug}/`} class="pager-link pager-right">
+          <span class="pager-label">Older</span>
+          <span class="pager-title">{older.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+</Spread>
+
+<style>
+  .pager {
+    margin-top: 3.5rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-decoration: none;
+    max-width: 48%;
+  }
+
+  .pager-right {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .pager-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pager-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(17, 16, 13, 0.2);
+    text-underline-offset: 3px;
+  }
+
+  .pager-link:hover .pager-title {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+</style>

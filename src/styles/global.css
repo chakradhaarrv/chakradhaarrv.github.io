@@ -1,0 +1,200 @@
+/* ---------- design tokens ---------- */
+:root {
+  color-scheme: light;
+
+  /* palette — adapted from chenglou.me */
+  --paper: #f6f0e6;
+  --paper-soft: #efe7d8;
+  --ink: #11100d;
+  --ink-soft: #2a2620;
+  --muted: #6b6054;
+  --muted-soft: #8a7f70;
+  --rule: rgba(17, 16, 13, 0.12);
+  --accent: #d97757;
+  --accent-ink: #b25c3f;
+  --cool: #2d5880;
+
+  /* type */
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    "Georgia", serif;
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --measure: 36rem; /* ~576px reading column */
+  --measure-wide: 44rem;
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 420;
+  letter-spacing: 0.002em;
+  min-height: 100vh;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: rgba(217, 119, 87, 0.28);
+  color: var(--ink);
+}
+
+/* ---------- links ---------- */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 16, 13, 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+a:hover {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- typographic primitives ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 520;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+
+blockquote {
+  margin: 1.6em 0;
+  padding-left: 1.1em;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: rgba(17, 16, 13, 0.05);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  background: var(--paper-soft);
+  padding: 1rem 1.1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 1.4em 0;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* small-caps label — the "signature" Cheng Lou move */
+.label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* monospace metadata (dates, tags) */
+.meta {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* ---------- layout helpers ---------- */
+.wrap {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 5.5rem 1.75rem 6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.prose {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 18px;
+  }
+  .wrap {
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+}

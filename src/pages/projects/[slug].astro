@@ -1,0 +1,94 @@
+---
+import { getCollection } from "astro:content";
+import Prose from "../../layouts/Prose.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<Prose
+  title={project.data.title}
+  description={project.data.summary}
+  eyebrow={`Project · ${project.data.year}`}
+>
+  <p class="lede">{project.data.summary}</p>
+
+  {
+    project.data.stack.length > 0 && (
+      <p class="meta stack">
+        <span class="k">Stack</span>
+        {project.data.stack.join(" · ")}
+      </p>
+    )
+  }
+
+  {
+    project.data.role && (
+      <p class="meta stack">
+        <span class="k">Role</span>
+        {project.data.role}
+      </p>
+    )
+  }
+
+  {
+    project.data.links.length > 0 && (
+      <p class="meta stack links">
+        <span class="k">Links</span>
+        {project.data.links.map((l, i) => (
+          <>
+            {i > 0 && <span class="sep">·</span>}
+            <a href={l.href}>{l.label}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+
+  <hr />
+
+  <Content />
+
+  <p class="back">
+    <a href="/projects">← all projects</a>
+  </p>
+</Prose>
+
+<style>
+  .lede {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.6rem;
+  }
+
+  .stack {
+    margin: 0 0 0.3rem;
+  }
+
+  .stack .k {
+    display: inline-block;
+    min-width: 4rem;
+    color: var(--muted-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    margin-right: 0.6rem;
+  }
+
+  .links .sep {
+    margin: 0 0.45rem;
+    color: var(--muted-soft);
+  }
+
+  .back {
+    margin-top: 3rem;
+  }
+</style>

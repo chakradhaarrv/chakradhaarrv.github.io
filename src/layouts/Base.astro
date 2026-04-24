@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import Atmosphere from "../components/Atmosphere.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** When true, hide the site nav and footer (used for bare viewport-bound layouts). */
+  bare?: boolean;
+}
+
+const {
+  title = "Chakradhaar Viswatmula",
+  description = "Personal site of Chakradhaar Viswatmula — writing, work, and projects.",
+  bare = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Chakradhaar Viswatmula"
+      href="/rss.xml"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <Atmosphere />
+    {!bare && <Nav />}
+    <slot />
+    {!bare && <Footer />}
+  </body>
+</html>

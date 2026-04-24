@@ -1,0 +1,177 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { formatMonth } from "../lib/format";
+
+const projects = (
+  await getCollection("projects", ({ data }) => !data.draft)
+).sort((a, b) => b.data.year - a.data.year);
+
+const featured = projects.filter((p) => p.data.featured).slice(0, 4);
+const restCount = projects.length - featured.length;
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<Base>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Chakradhaar Viswatmula</h1>
+      <p class="lede">
+        I'm Ashwin — a data person in New York, working on marketing
+        science at a large financial services company. Most of my day is
+        spent somewhere between modeling, measurement, and the
+        infrastructure that has to exist for either to be trustworthy.
+      </p>
+    </header>
+
+    <section class="section">
+      <p class="label">Selected work</p>
+      <ul class="entries">
+        {
+          featured.map((p) => (
+            <li class="entry">
+              <span class="entry-date meta">{p.data.year}</span>
+              <a href={`/projects/${p.slug}/`}>{p.data.title}</a>
+              <p class="entry-note">{p.data.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        restCount > 0 && (
+          <p class="more">
+            <a href="/projects">See all projects →</a>
+          </p>
+        )
+      }
+    </section>
+
+    <section class="section">
+      <p class="label">Writing</p>
+      {
+        posts.length === 0 ? (
+          <p class="placeholder">Coming soon.</p>
+        ) : (
+          <ul class="entries entries--compact">
+            {posts.map((post) => (
+              <li class="entry">
+                <span class="entry-date meta">
+                  {formatMonth(post.data.date)}
+                </span>
+                <a href={`/writing/${post.slug}/`}>{post.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="more">
+        <a href="/writing">All writing →</a>
+      </p>
+    </section>
+
+    <section class="section">
+      <p class="label">Experience</p>
+      <ul class="entries entries--compact">
+        <li class="entry">
+          <span class="entry-date meta">2023 — now</span>
+          <span>American Express <span class="muted">— marketing science</span></span>
+        </li>
+        <li class="entry">
+          <span class="entry-date meta">2021 — 23</span>
+          <span>Conduent <span class="muted">— data science &amp; BI</span></span>
+        </li>
+      </ul>
+      <p class="more">
+        <a href="/about">More about me →</a>
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 4.5rem;
+  }
+
+  .intro h1 {
+    margin-bottom: 1.4rem;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  .section {
+    margin-bottom: 3.8rem;
+  }
+
+  .section .label {
+    margin: 0 0 1.4rem;
+  }
+
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .entries--compact {
+    gap: 0.7rem;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 1.2rem;
+    align-items: baseline;
+  }
+
+  .entry-date {
+    white-space: nowrap;
+  }
+
+  .entry-note {
+    grid-column: 2;
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: var(--measure);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .placeholder {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .more {
+    margin: 1.6rem 0 0 7.7rem;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 560px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .entry-note {
+      grid-column: 1;
+    }
+    .more {
+      margin-left: 0;
+    }
+  }
+</style>

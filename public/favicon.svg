@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#f6f0e6"/>
+  <text x="16" y="22" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="20" font-weight="500" fill="#11100d">c</text>
+  <circle cx="24" cy="9" r="2.2" fill="#d97757"/>
+</svg>

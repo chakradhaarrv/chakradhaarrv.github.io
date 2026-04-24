@@ -1,0 +1,132 @@
+---
+import Prose from "../layouts/Prose.astro";
+---
+
+<Prose
+  title="About"
+  eyebrow="About"
+  description="A short bio and what I've been thinking about lately."
+>
+  <p class="lede">
+    I'm Ashwin — a data person in New York, working on marketing science at
+    a large financial services company. Most of my day is spent somewhere
+    between modeling, measurement, and the infrastructure that has to
+    exist for either to be trustworthy.
+  </p>
+
+  <p>
+    Outside of work, I end up reading a lot more than I write. The list
+    below is a snapshot of what I've been spending time on — less a
+    résumé, more a window into what's on my mind.
+  </p>
+
+  <h2>Currently thinking about</h2>
+
+  <ul class="interests">
+    <li>
+      <strong>The scaling debate.</strong> Whether bigger models keep
+      producing qualitatively new capabilities, or we're hitting limits
+      that need a different kind of research. The trendline people and
+      the cognitive-hardware people both have a point.
+    </li>
+    <li>
+      <strong>Harness engineering.</strong> The emerging discipline of
+      shaping how coding agents interact with a codebase — repo-as-
+      system-of-record, agent-legible software, skills and instincts
+      as first-class objects.
+    </li>
+    <li>
+      <strong>Channel displacement.</strong> What happens to marketing,
+      search, affiliate, and the whole distribution stack when agents
+      become the primary interface between users and products. This one
+      hits close to home.
+    </li>
+    <li>
+      <strong>Membership infrastructure.</strong> The quiet shift from
+      transactional commerce to durable relationships, and what kind of
+      substrate makes that work at scale.
+    </li>
+    <li>
+      <strong>Context as a compounding asset.</strong> Write-path data
+      from agents, decision traces, persistent knowledge bases — why
+      being present at the moment of action beats analyzing after the
+      fact.
+    </li>
+    <li>
+      <strong>The sorting machine in public markets.</strong> Why the
+      top decile is eating an ever-larger share of earnings, and how
+      much of that is AI vs. structural.
+    </li>
+  </ul>
+
+  <h2>Recently read / watched</h2>
+
+  <ul class="reading">
+    <li>
+      <em>Situational Awareness</em> — Leopold Aschenbrenner
+    </li>
+    <li>
+      <em>AI 2027</em> — Kokotajlo et al.
+    </li>
+    <li>
+      <em>The Scaling Hypothesis</em> — Gwern Branwen
+    </li>
+    <li>
+      Dwarkesh Patel's <em>The Scaling Era</em> (oral history)
+    </li>
+    <li>
+      Karpathy on why AGI is still a decade away
+    </li>
+    <li>
+      Various Stripe / Column / Block writing on financial infrastructure
+    </li>
+  </ul>
+
+  <p class="note">
+    I keep a private wiki to stitch this stuff together. Some of it may
+    end up in <a href="/writing">writing</a>, eventually.
+  </p>
+
+  <h2>Elsewhere</h2>
+
+  <p>
+    <a href="https://github.com/chakradhaarrv">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/chakradhaarrv/">LinkedIn</a> ·
+    <a href="mailto:crviswatmula@gmail.com">Email</a>
+  </p>
+</Prose>
+
+<style>
+  .lede {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+
+  .interests,
+  .reading {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4em;
+  }
+
+  .interests li {
+    margin: 0 0 1em;
+    padding-left: 1em;
+    border-left: 2px solid var(--rule);
+  }
+
+  .interests li strong {
+    font-weight: 520;
+    color: var(--ink);
+  }
+
+  .reading li {
+    margin: 0 0 0.35em;
+    color: var(--ink-soft);
+  }
+
+  .note {
+    color: var(--muted);
+    font-style: italic;
+  }
+</style>

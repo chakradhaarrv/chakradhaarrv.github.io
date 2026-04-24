@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const projects = (
+  await getCollection("projects", ({ data }) => !data.draft)
+).sort((a, b) => b.data.year - a.data.year);
+---
+
+<Base
+  title="Projects — Chakradhaar Viswatmula"
+  description="A selection of personal and research projects."
+>
+  <main class="wrap">
+    <header class="intro">
+      <p class="label">Projects</p>
+      <h1>Things I've built.</h1>
+      <p class="lede">
+        A mix of research reproductions, side projects, and tools I made
+        because I wanted them to exist. Work I've done on the job lives
+        on the <a href="/about">about page</a> instead.
+      </p>
+    </header>
+
+    <ul class="list">
+      {
+        projects.map((p) => (
+          <li class="entry">
+            <div class="entry-head">
+              <span class="entry-year meta">{p.data.year}</span>
+              <a href={`/projects/${p.slug}/`} class="entry-title">
+                {p.data.title}
+              </a>
+            </div>
+            <p class="entry-summary">{p.data.summary}</p>
+            {p.data.stack.length > 0 && (
+              <p class="stack meta">{p.data.stack.join(" · ")}</p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 3.5rem;
+  }
+  .intro .label {
+    margin: 0 0 1rem;
+  }
+  .intro h1 {
+    margin: 0 0 1.1rem;
+  }
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  .entry-head {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 1.2rem;
+    align-items: baseline;
+  }
+
+  .entry-year {
+    white-space: nowrap;
+  }
+
+  .entry-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 520;
+  }
+
+  .entry-summary {
+    margin: 0.5rem 0 0.4rem 7.7rem;
+    color: var(--ink-soft);
+    max-width: var(--measure);
+  }
+
+  .stack {
+    margin: 0 0 0 7.7rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .entry-head {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .entry-summary,
+    .stack {
+      margin-left: 0;
+    }
+  }
+</style>
