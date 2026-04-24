@@ -5,117 +5,86 @@ import Prose from "../layouts/Prose.astro";
 <Prose
   title="About"
   eyebrow="About"
-  description="A short bio, where I've worked, and what I'm thinking about now."
+  description="A short bio and what I've been thinking about lately."
 >
   <p class="lede">
-    I'm Chakradhaar — most people call me Chak. I'm a data analytics IC in
-    New York, working on marketing science at American Express.
+    I'm Ashwin — a data person in New York, working on marketing science at
+    a large financial services company. Most of my day is spent somewhere
+    between modeling, measurement, and the infrastructure that has to
+    exist for either to be trustworthy.
   </p>
 
   <p>
-    My work sits between marketing, modeling, and measurement. Most days
-    that means some combination of recommender systems, causal/A–B testing,
-    budget forecasting, and the data infrastructure that has to exist for
-    any of it to be believable. I like problems where the modeling and the
-    engineering are both load-bearing, and I like teams that care about
-    both.
+    Outside of work, I end up reading a lot more than I write. The list
+    below is a snapshot of what I've been spending time on — less a
+    résumé, more a window into what's on my mind.
   </p>
 
-  <h2>Now</h2>
+  <h2>Currently thinking about</h2>
 
-  <p>
-    <strong>Senior Manager, Data Analytics (IC)</strong> at American Express,
-    in New York. I focus on marketing optimization for lending products —
-    things like when and how often to talk to a customer, which offer to
-    show them, and how to measure whether any of it actually worked.
-  </p>
-
-  <p>A few recent things:</p>
-
-  <ul>
+  <ul class="interests">
     <li>
-      Built <strong>TriggerIQ</strong>, an offer-recommendation system in
-      Python using an Information Value / SHAP framework over ~1,000
-      behavioral signals. Shipped with automated retraining and a SQL
-      trigger system for real-time engagement. ~15% lift in response rates
-      and ~$20M/year in incremental revenue.
+      <strong>The scaling debate.</strong> Whether bigger models keep
+      producing qualitatively new capabilities, or we're hitting limits
+      that need a different kind of research. The trendline people and
+      the cognitive-hardware people both have a point.
     </li>
     <li>
-      Led the build of a <strong>Unified Marketing Data Layer</strong> on
-      GCP that powers financial modeling for investment optimization (iBB,
-      iADB, iRev, iCMV). Projected ~$150M in revenue impact and ~$25M in
-      OpEx and risk reduction.
+      <strong>Harness engineering.</strong> The emerging discipline of
+      shaping how coding agents interact with a codebase — repo-as-
+      system-of-record, agent-legible software, skills and instincts
+      as first-class objects.
     </li>
     <li>
-      Built forecasting models for a <strong>$250M marketing budget</strong>
-      and an NPV-based funding framework that unlocked $30M in additional
-      funding for campaigns below the enterprise return threshold.
+      <strong>Channel displacement.</strong> What happens to marketing,
+      search, affiliate, and the whole distribution stack when agents
+      become the primary interface between users and products. This one
+      hits close to home.
     </li>
     <li>
-      Architected a penetration model for the Personal Loans portfolio
-      projecting ~10% growth through 2026, which secured executive funding
-      for an incremental lending expansion.
+      <strong>Membership infrastructure.</strong> The quiet shift from
+      transactional commerce to durable relationships, and what kind of
+      substrate makes that work at scale.
     </li>
     <li>
-      Co-designed an <strong>Audit Shield</strong> for CFPB and OCC
-      compliance during the Bank's Tier 4 → Tier 3 reclassification,
-      implementing model-usage risk controls.
+      <strong>Context as a compounding asset.</strong> Write-path data
+      from agents, decision traces, persistent knowledge bases — why
+      being present at the moment of action beats analyzing after the
+      fact.
+    </li>
+    <li>
+      <strong>The sorting machine in public markets.</strong> Why the
+      top decile is eating an ever-larger share of earnings, and how
+      much of that is AI vs. structural.
     </li>
   </ul>
 
-  <p>
-    Across all of it: ~$39M+ in incremental revenue across FY24–25
-    through cross-functional optimization across Marketing, Product,
-    Technology, and Risk.
-  </p>
+  <h2>Recently read / watched</h2>
 
-  <h2>Before</h2>
-
-  <p>
-    <strong>Conduent — Team Lead, Data Science & BI</strong> (2021–2023).
-    Promoted from analyst to lead a team of three delivering end-to-end
-    analytics across Procurement, Finance, Sales, HR, and Risk on an
-    Alteryx-SQL-Tableau stack. Two things I'm especially proud of:
-  </p>
-
-  <ul>
+  <ul class="reading">
     <li>
-      A <strong>Salesforce CRM Bid Recommender</strong> — a hybrid
-      collaborative + content-based filter over historical bid data that
-      surfaced cross- and up-sell opportunities. Drove >$20M in unplanned
-      revenue.
+      <em>Situational Awareness</em> — Leopold Aschenbrenner
     </li>
     <li>
-      A <strong>sentiment classifier</strong> on top of StanfordCoreNLP
-      for client and competitor analysis across social media, surfaced
-      through Tableau.
+      <em>AI 2027</em> — Kokotajlo et al.
+    </li>
+    <li>
+      <em>The Scaling Hypothesis</em> — Gwern Branwen
+    </li>
+    <li>
+      Dwarkesh Patel's <em>The Scaling Era</em> (oral history)
+    </li>
+    <li>
+      Karpathy on why AGI is still a decade away
+    </li>
+    <li>
+      Various Stripe / Column / Block writing on financial infrastructure
     </li>
   </ul>
 
-  <p>
-    <strong>Ekta Flow (Sigma Chi) — Product Intern, Data Science</strong>
-    (2021). Donor behavior modeling: k-modes clustering, PCA, and survival
-    analysis to predict donation cycles (~85% accuracy) and inform outreach
-    timing.
-  </p>
-
-  <h2>Education</h2>
-
-  <ul>
-    <li>
-      <strong>M.S. Business Analytics</strong>, University of Illinois at
-      Chicago — 4.0 GPA
-    </li>
-    <li>
-      <strong>B.Tech, Computer Science</strong>, PES University, Bengaluru
-    </li>
-  </ul>
-
-  <h2>Tools I reach for</h2>
-
-  <p class="meta stack">
-    Python · SQL · R · Tableau · Power BI · Alteryx · BigQuery · Synapse ·
-    Hive · Databricks · TensorFlow · PyTorch · scikit-learn
+  <p class="note">
+    I keep a private wiki to stitch this stuff together. Some of it may
+    end up in <a href="/writing">writing</a>, eventually.
   </p>
 
   <h2>Elsewhere</h2>
@@ -132,7 +101,32 @@ import Prose from "../layouts/Prose.astro";
     font-size: 1.1rem;
     color: var(--ink-soft);
   }
-  .stack {
+
+  .interests,
+  .reading {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4em;
+  }
+
+  .interests li {
+    margin: 0 0 1em;
+    padding-left: 1em;
+    border-left: 2px solid var(--rule);
+  }
+
+  .interests li strong {
+    font-weight: 520;
+    color: var(--ink);
+  }
+
+  .reading li {
+    margin: 0 0 0.35em;
+    color: var(--ink-soft);
+  }
+
+  .note {
     color: var(--muted);
+    font-style: italic;
   }
 </style>

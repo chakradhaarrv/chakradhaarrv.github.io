@@ -7,11 +7,14 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title?: string;
   description?: string;
+  /** When true, hide the site nav and footer (used for bare viewport-bound layouts). */
+  bare?: boolean;
 }
 
 const {
   title = "Chakradhaar Viswatmula",
   description = "Personal site of Chakradhaar Viswatmula — writing, work, and projects.",
+  bare = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -41,8 +44,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <Atmosphere />
-    <Nav />
+    {!bare && <Nav />}
     <slot />
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>

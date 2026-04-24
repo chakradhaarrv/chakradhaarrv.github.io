@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Prose from "../../layouts/Prose.astro";
+import Spread from "../../layouts/Spread.astro";
 import { readingTime } from "../../lib/format";
 
 export async function getStaticPaths() {
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await post.render();
+const { Content } = await post.render();
 const rt = readingTime(post.body);
 
 // prev / next
@@ -22,40 +23,52 @@ const all = (await getCollection("posts", ({ data }) => !data.draft)).sort(
 const idx = all.findIndex((p) => p.slug === post.slug);
 const newer = idx > 0 ? all[idx - 1] : null;
 const older = idx < all.length - 1 ? all[idx + 1] : null;
+
+const isSpread = post.data.variant === "spread";
 ---
 
-<Prose
-  title={post.data.title}
-  description={post.data.description}
-  eyebrow="Writing"
-  date={post.data.date}
-  readingTime={rt}
->
-  <Content />
+{
+  isSpread ? (
+    <Spread
+      title={post.data.title}
+      description={post.data.description}
+      headline={post.data.title.toUpperCase()}
+      credit="ASHWIN VISWATMULA"
+      date={post.data.date}
+    >
+      <Content />
+    </Spread>
+  ) : (
+    <Prose
+      title={post.data.title}
+      description={post.data.description}
+      eyebrow="Writing"
+      date={post.data.date}
+      readingTime={rt}
+    >
+      <Content />
 
-  <nav class="pager" aria-label="Post navigation">
-    {
-      newer ? (
-        <a href={`/writing/${newer.slug}/`} class="pager-link">
-          <span class="label">Newer</span>
-          <span class="title">{newer.data.title}</span>
-        </a>
-      ) : (
-        <span />
-      )
-    }
-    {
-      older ? (
-        <a href={`/writing/${older.slug}/`} class="pager-link pager-right">
-          <span class="label">Older</span>
-          <span class="title">{older.data.title}</span>
-        </a>
-      ) : (
-        <span />
-      )
-    }
-  </nav>
-</Prose>
+      <nav class="pager" aria-label="Post navigation">
+        {newer ? (
+          <a href={`/writing/${newer.slug}/`} class="pager-link">
+            <span class="label">Newer</span>
+            <span class="title">{newer.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )}
+        {older ? (
+          <a href={`/writing/${older.slug}/`} class="pager-link pager-right">
+            <span class="label">Older</span>
+            <span class="title">{older.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )}
+      </nav>
+    </Prose>
+  )
+}
 
 <style>
   .pager {

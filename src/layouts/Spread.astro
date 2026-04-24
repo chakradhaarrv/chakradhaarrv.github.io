@@ -1,0 +1,237 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  headline: string; // display version of the title (all-caps typically)
+  credit?: string; // small-caps byline, e.g. "CHAKRADHAAR VISWATMULA"
+  kicker?: string; // tiny label above headline, optional
+  date?: Date;
+}
+
+const { title, description, headline, credit, kicker, date } = Astro.props;
+
+const dateFmt = date
+  ? date
+      .toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+      .toUpperCase()
+  : null;
+---
+
+<Base title={`${title} — Chakradhaar Viswatmula`} description={description} bare>
+  <a href="/" class="home-link" aria-label="Home">crv</a>
+
+  <main class="spread">
+    <h1 class="headline" aria-label={title}>
+      {headline.split(" ").map((w) => <span class="hw">{w} </span>)}
+    </h1>
+
+    {
+      (credit || dateFmt || kicker) && (
+        <p class="credit">
+          {kicker && <span>{kicker}</span>}
+          {kicker && (credit || dateFmt) && <span class="sep">·</span>}
+          {credit && <span>{credit}</span>}
+          {credit && dateFmt && <span class="sep">·</span>}
+          {dateFmt && <span>{dateFmt}</span>}
+        </p>
+      )
+    }
+
+    <div class="body">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g" cx="38%" cy="36%" r="70%">
+              <stop offset="0%" stop-color="#e99a7e" />
+              <stop offset="55%" stop-color="#d97757" />
+              <stop offset="100%" stop-color="#b25c3f" />
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#g)"></circle>
+        </svg>
+      </div>
+      <slot />
+    </div>
+  </main>
+</Base>
+
+<style>
+  /* ---- bare page chrome ---- */
+  :global(html),
+  :global(body) {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .home-link {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.75rem;
+    z-index: 5;
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 520;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    mix-blend-mode: multiply;
+  }
+  .home-link:hover {
+    color: var(--accent-ink);
+  }
+
+  /* ---- the spread ---- */
+  .spread {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    height: 100svh;
+    padding: 4.5rem 4rem 3rem;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    row-gap: 1.2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  /* ---- headline (oversized, tight-tracked) ---- */
+  .headline {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 520;
+    font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    max-width: 18ch;
+  }
+
+  .hw {
+    display: inline-block;
+    transition: color 160ms ease;
+  }
+  .headline:hover .hw:hover {
+    color: var(--accent-ink);
+  }
+
+  /* ---- small-caps byline ---- */
+  .credit {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .credit .sep {
+    margin: 0 0.6em;
+    color: var(--muted-soft);
+  }
+
+  /* ---- two-column justified body ---- */
+  .body {
+    position: relative;
+    column-count: 2;
+    column-gap: 3.2rem;
+    column-fill: auto; /* fill first column before second — pretext-like */
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    color: var(--ink);
+    overflow: hidden; /* viewport-bound truncate, like the original */
+  }
+
+  .body :global(p) {
+    margin: 0 0 1em;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .body :global(p:first-of-type)::first-letter {
+    font-size: 3.1em;
+    line-height: 0.86;
+    float: left;
+    padding: 0.04em 0.12em 0 0;
+    font-weight: 520;
+    color: var(--accent-ink);
+  }
+
+  .body :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(17, 16, 13, 0.28);
+    text-underline-offset: 3px;
+  }
+  .body :global(a:hover) {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+
+  .body :global(h2) {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 520;
+    letter-spacing: 0.02em;
+    margin: 0.4em 0 0.5em;
+    break-after: avoid;
+  }
+
+  .body :global(ul),
+  .body :global(ol) {
+    margin: 0 0 1em 1.1em;
+    padding: 0;
+  }
+  .body :global(li) {
+    margin: 0 0 0.25em;
+  }
+
+  /* ---- decorative mark that text wraps around ---- */
+  .mark {
+    float: right;
+    width: clamp(90px, 11vw, 150px);
+    height: clamp(90px, 11vw, 150px);
+    margin: 0.2em -0.2em 0.4em 1.1em;
+    shape-outside: circle(50%);
+    -webkit-shape-outside: circle(50%);
+    filter: drop-shadow(0 24px 34px rgba(140, 86, 52, 0.22));
+    pointer-events: none;
+  }
+  .mark svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---- mobile: collapse to single column, allow scroll ---- */
+  @media (max-width: 760px) {
+    :global(html),
+    :global(body) {
+      overflow: auto;
+    }
+    .spread {
+      height: auto;
+      min-height: 100vh;
+      padding: 3.5rem 1.5rem 3rem;
+    }
+    .body {
+      column-count: 1;
+      overflow: visible;
+      text-align: left;
+      hyphens: manual;
+    }
+    .mark {
+      width: 90px;
+      height: 90px;
+    }
+  }
+</style>

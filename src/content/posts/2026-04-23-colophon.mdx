@@ -3,45 +3,15 @@ title: "Colophon"
 description: "Notes on how this site is built, and why it looks the way it does."
 date: 2026-04-23
 tags: ["meta", "design"]
+variant: "spread"
 ---
 
-This site used to be a Jekyll page with a minimal GitHub Pages theme. It
-was fine. It also looked like every other Jekyll page with a minimal
-GitHub Pages theme.
+This site used to be a Jekyll page with a minimal GitHub Pages theme. It was fine. It also looked like every other Jekyll page with a minimal GitHub Pages theme.
 
-I rebuilt it because I wanted a place that felt like *a thing I made*
-rather than a template I filled in. The visual reference is
-[Cheng Lou's site](https://chenglou.me) — specifically the warm paper
-background, the serif body, and the quiet way it uses space. A
-well-typeset book page is an extremely high bar, and I don't think I've
-cleared it, but it's the bar I'm aiming at.
+I rebuilt it because I wanted a place that felt like a thing I made rather than a template I filled in. The visual reference is [Cheng Lou's site](https://chenglou.me) — the warm paper, the serif body, and the quiet way it uses space. A well-typeset book page is an extremely high bar, and I don't think I've cleared it, but it's the bar I'm aiming at.
 
-## What it's built with
+It's an [Astro](https://astro.build) site — mostly static HTML, almost no JavaScript on the page you're reading. Posts are MDX so I can drop in an interactive demo later if one calls for it. The body is Iowan Old Style with Palatino and Georgia fallbacks, so there's no webfont to download. Labels are Inter, set in small caps with wide tracking — the one nod to a "tech" aesthetic I allowed myself. The palette is paper `#f6f0e6`, ink `#11100d`, and a terracotta accent at `#d97757` that only shows up on hover, on selection, and under the active nav link.
 
-It's an [Astro](https://astro.build) site, which means it's mostly static
-HTML with zero JavaScript shipped by default. I wanted a framework that
-would get out of the way of the typography. Posts are MDX so I can drop
-in an interactive demo later if a post calls for it.
+The two glows in the corners are radial gradients fixed to the viewport. They do nothing except make the page feel lit from somewhere.
 
-- **Body:** Iowan Old Style, falling back to Palatino and then Georgia.
-  No webfont download — on macOS and iOS you already have Iowan, and the
-  fallbacks are close enough that nobody else should notice.
-- **Labels:** Inter (or the system sans), set in small caps with wide
-  tracking. It's the one nod to a "tech" aesthetic I allowed myself.
-- **Palette:** `#f6f0e6` paper, `#11100d` ink, a terracotta accent at
-  `#d97757` that only shows up on hover, selection, and the rule under
-  the active nav link.
-- **The two glows** in the corners are radial gradients fixed to the
-  viewport. They do nothing except make the page feel lit.
-
-## What's here
-
-There's a [projects page](/projects) with a handful of things I've built,
-ranging from "last weekend" to "five years ago and I should really
-update that." The [writing section](/writing) is new, and this is the
-first post in it. I'm going to try to use it — probably notes on
-problems I run into at work, the occasional paper I can't stop thinking
-about, and whatever small things turn into something larger.
-
-If you want to follow along, there's an [RSS feed](/rss.xml). If you
-want to say hi, [email](mailto:crviswatmula@gmail.com) still works.
+There's a [projects page](/projects), an [about page](/about), and this is the first [writing post](/writing). If you want to follow along, there's an [RSS feed](/rss.xml). If you want to say hi, [email](mailto:crviswatmula@gmail.com) works.
