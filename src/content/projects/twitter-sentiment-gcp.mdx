@@ -1,0 +1,15 @@
+---
+title: "Twitter sentiment on GCP"
+summary: "A tiny Flask app on Google Cloud that streams tweets for a topic and scores them in real time."
+year: 2020
+role: "Side project"
+stack: ["Python", "Flask", "Tweepy", "Google Cloud Platform"]
+links:
+  - { label: "Repository", href: "https://github.com/chakradhaarrv/twitter-sentiment-gcp" }
+---
+
+A small web app that takes a topic and a tweet count, pulls live tweets
+through the Twitter API, runs each one through a sentiment classifier,
+and returns the aggregate. The interesting part was less the model and
+more the plumbing: Flask, Tweepy, and a first honest attempt at
+containerizing and deploying something to GCP.

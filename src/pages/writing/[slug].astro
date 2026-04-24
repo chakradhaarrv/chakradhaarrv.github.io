@@ -1,0 +1,96 @@
+---
+import { getCollection } from "astro:content";
+import Prose from "../../layouts/Prose.astro";
+import { readingTime } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await post.render();
+const rt = readingTime(post.body);
+
+// prev / next
+const all = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = all.findIndex((p) => p.slug === post.slug);
+const newer = idx > 0 ? all[idx - 1] : null;
+const older = idx < all.length - 1 ? all[idx + 1] : null;
+---
+
+<Prose
+  title={post.data.title}
+  description={post.data.description}
+  eyebrow="Writing"
+  date={post.data.date}
+  readingTime={rt}
+>
+  <Content />
+
+  <nav class="pager" aria-label="Post navigation">
+    {
+      newer ? (
+        <a href={`/writing/${newer.slug}/`} class="pager-link">
+          <span class="label">Newer</span>
+          <span class="title">{newer.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      older ? (
+        <a href={`/writing/${older.slug}/`} class="pager-link pager-right">
+          <span class="label">Older</span>
+          <span class="title">{older.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+</Prose>
+
+<style>
+  .pager {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-decoration: none;
+    max-width: 48%;
+  }
+
+  .pager-right {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .pager-link .title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(17, 16, 13, 0.2);
+    text-underline-offset: 3px;
+  }
+
+  .pager-link:hover .title {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+</style>

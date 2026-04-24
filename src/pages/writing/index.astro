@@ -1,0 +1,133 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { formatMonth } from "../../lib/format";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// group by year
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+  const y = p.data.date.getFullYear();
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y)!.push(p);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<Base
+  title="Writing — Chakradhaar Viswatmula"
+  description="Essays and notes by Chakradhaar Viswatmula."
+>
+  <main class="wrap">
+    <header class="intro">
+      <p class="label">Writing</p>
+      <h1>Notes, mostly.</h1>
+      <p class="lede">
+        Things I'm thinking about — usually some mix of marketing ML,
+        applied statistics, and whatever paper I can't stop re-reading.
+      </p>
+    </header>
+
+    {
+      posts.length === 0 ? (
+        <p class="empty">Nothing published yet. Check back shortly.</p>
+      ) : (
+        years.map((year) => (
+          <section class="year-block">
+            <p class="year-label label">{year}</p>
+            <ul class="list">
+              {byYear.get(year)!.map((p) => (
+                <li class="row">
+                  <span class="row-date meta">
+                    {formatMonth(p.data.date)}
+                  </span>
+                  <a href={`/writing/${p.slug}/`} class="row-title">
+                    {p.data.title}
+                  </a>
+                  {p.data.description && (
+                    <p class="row-desc">{p.data.description}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      )
+    }
+  </main>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 3.5rem;
+  }
+  .intro .label {
+    margin: 0 0 1rem;
+  }
+  .intro h1 {
+    margin: 0 0 1.1rem;
+  }
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  .year-block {
+    margin-bottom: 2.8rem;
+  }
+
+  .year-label {
+    margin: 0 0 1.1rem;
+    color: var(--muted-soft);
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 1.2rem;
+    align-items: baseline;
+  }
+
+  .row-date {
+    white-space: nowrap;
+  }
+
+  .row-title {
+    font-weight: 500;
+  }
+
+  .row-desc {
+    grid-column: 2;
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: var(--measure);
+  }
+
+  .empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 560px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .row-desc {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import Atmosphere from "../components/Atmosphere.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   title?: string;
@@ -39,6 +41,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <Atmosphere />
+    <Nav />
     <slot />
+    <Footer />
   </body>
 </html>

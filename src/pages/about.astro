@@ -1,0 +1,138 @@
+---
+import Prose from "../layouts/Prose.astro";
+---
+
+<Prose
+  title="About"
+  eyebrow="About"
+  description="A short bio, where I've worked, and what I'm thinking about now."
+>
+  <p class="lede">
+    I'm Chakradhaar — most people call me Chak. I'm a data analytics IC in
+    New York, working on marketing science at American Express.
+  </p>
+
+  <p>
+    My work sits between marketing, modeling, and measurement. Most days
+    that means some combination of recommender systems, causal/A–B testing,
+    budget forecasting, and the data infrastructure that has to exist for
+    any of it to be believable. I like problems where the modeling and the
+    engineering are both load-bearing, and I like teams that care about
+    both.
+  </p>
+
+  <h2>Now</h2>
+
+  <p>
+    <strong>Senior Manager, Data Analytics (IC)</strong> at American Express,
+    in New York. I focus on marketing optimization for lending products —
+    things like when and how often to talk to a customer, which offer to
+    show them, and how to measure whether any of it actually worked.
+  </p>
+
+  <p>A few recent things:</p>
+
+  <ul>
+    <li>
+      Built <strong>TriggerIQ</strong>, an offer-recommendation system in
+      Python using an Information Value / SHAP framework over ~1,000
+      behavioral signals. Shipped with automated retraining and a SQL
+      trigger system for real-time engagement. ~15% lift in response rates
+      and ~$20M/year in incremental revenue.
+    </li>
+    <li>
+      Led the build of a <strong>Unified Marketing Data Layer</strong> on
+      GCP that powers financial modeling for investment optimization (iBB,
+      iADB, iRev, iCMV). Projected ~$150M in revenue impact and ~$25M in
+      OpEx and risk reduction.
+    </li>
+    <li>
+      Built forecasting models for a <strong>$250M marketing budget</strong>
+      and an NPV-based funding framework that unlocked $30M in additional
+      funding for campaigns below the enterprise return threshold.
+    </li>
+    <li>
+      Architected a penetration model for the Personal Loans portfolio
+      projecting ~10% growth through 2026, which secured executive funding
+      for an incremental lending expansion.
+    </li>
+    <li>
+      Co-designed an <strong>Audit Shield</strong> for CFPB and OCC
+      compliance during the Bank's Tier 4 → Tier 3 reclassification,
+      implementing model-usage risk controls.
+    </li>
+  </ul>
+
+  <p>
+    Across all of it: ~$39M+ in incremental revenue across FY24–25
+    through cross-functional optimization across Marketing, Product,
+    Technology, and Risk.
+  </p>
+
+  <h2>Before</h2>
+
+  <p>
+    <strong>Conduent — Team Lead, Data Science & BI</strong> (2021–2023).
+    Promoted from analyst to lead a team of three delivering end-to-end
+    analytics across Procurement, Finance, Sales, HR, and Risk on an
+    Alteryx-SQL-Tableau stack. Two things I'm especially proud of:
+  </p>
+
+  <ul>
+    <li>
+      A <strong>Salesforce CRM Bid Recommender</strong> — a hybrid
+      collaborative + content-based filter over historical bid data that
+      surfaced cross- and up-sell opportunities. Drove >$20M in unplanned
+      revenue.
+    </li>
+    <li>
+      A <strong>sentiment classifier</strong> on top of StanfordCoreNLP
+      for client and competitor analysis across social media, surfaced
+      through Tableau.
+    </li>
+  </ul>
+
+  <p>
+    <strong>Ekta Flow (Sigma Chi) — Product Intern, Data Science</strong>
+    (2021). Donor behavior modeling: k-modes clustering, PCA, and survival
+    analysis to predict donation cycles (~85% accuracy) and inform outreach
+    timing.
+  </p>
+
+  <h2>Education</h2>
+
+  <ul>
+    <li>
+      <strong>M.S. Business Analytics</strong>, University of Illinois at
+      Chicago — 4.0 GPA
+    </li>
+    <li>
+      <strong>B.Tech, Computer Science</strong>, PES University, Bengaluru
+    </li>
+  </ul>
+
+  <h2>Tools I reach for</h2>
+
+  <p class="meta stack">
+    Python · SQL · R · Tableau · Power BI · Alteryx · BigQuery · Synapse ·
+    Hive · Databricks · TensorFlow · PyTorch · scikit-learn
+  </p>
+
+  <h2>Elsewhere</h2>
+
+  <p>
+    <a href="https://github.com/chakradhaarrv">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/chakradhaarrv/">LinkedIn</a> ·
+    <a href="mailto:crviswatmula@gmail.com">Email</a>
+  </p>
+</Prose>
+
+<style>
+  .lede {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+  .stack {
+    color: var(--muted);
+  }
+</style>
