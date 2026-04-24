@@ -25,7 +25,7 @@ const projects = defineCollection({
       .array(
         z.object({
           label: z.string(),
-          href: z.string().url(),
+          href: z.string(),
         }),
       )
       .default([]),
