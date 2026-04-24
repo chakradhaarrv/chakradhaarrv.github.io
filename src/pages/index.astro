@@ -1,0 +1,188 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Chakradhaar Viswatmula</h1>
+      <p class="lede">
+        I work on machine learning and data problems in San Francisco — most
+        recently in credit and risk at American Express. I like small, careful
+        systems; papers that turn into code; and the moment a model starts
+        doing something you didn't quite expect.
+      </p>
+    </header>
+
+    <section class="section">
+      <p class="label">Selected work</p>
+      <ul class="entries">
+        <li class="entry">
+          <span class="entry-date meta">2024</span>
+          <a href="https://github.com/chakradhaarrv/AI_Trading/blob/main/NLPonFinancialStatements.ipynb">
+            NLP on 10-K filings
+          </a>
+          <p class="entry-note">
+            A text-based stock selection model inspired by <em>Lazy Prices</em>,
+            built by scraping SEC filings and scoring sentiment drift.
+          </p>
+        </li>
+        <li class="entry">
+          <span class="entry-date meta">2023</span>
+          <a href="https://github.com/chakradhaarrv/DQN_PairTrading">
+            Deep Q-learning for pairs trading
+          </a>
+          <p class="entry-note">
+            A reinforcement-learning agent that learns when to enter and exit
+            mean-reverting equity pairs.
+          </p>
+        </li>
+        <li class="entry">
+          <span class="entry-date meta">2022</span>
+          <a href="https://github.com/chakradhaarrv/BusinessAnalyticsStatistics/blob/master/Fifa19/fifa19_clustering.ipynb">
+            Like-for-like player clustering
+          </a>
+          <p class="entry-note">
+            A small tool for finding soccer player replacements by clustering
+            on skill attributes — mostly an excuse to play with FIFA 19 data.
+          </p>
+        </li>
+        <li class="entry">
+          <span class="entry-date meta">2021</span>
+          <a href="https://github.com/chakradhaarrv/twitter-sentiment-gcp">
+            Twitter sentiment on GCP
+          </a>
+          <p class="entry-note">
+            A tiny Flask app on Google Cloud that streams tweets for a topic
+            and scores them in real time.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <p class="label">Writing</p>
+      <p class="placeholder">
+        Coming soon. The first post will be a colophon — notes on how this
+        site is built and why it looks the way it does.
+      </p>
+    </section>
+
+    <section class="section">
+      <p class="label">Elsewhere</p>
+      <ul class="entries entries--compact">
+        <li class="entry">
+          <span class="entry-date meta">2022 — now</span>
+          <span>American Express — credit & risk modeling</span>
+        </li>
+        <li class="entry">
+          <span class="entry-date meta">2020 — 22</span>
+          <span>Conduent — analytics</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p class="label">Connect</p>
+      <p class="links">
+        <a href="mailto:crviswatmula@gmail.com">email</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/chakradhaarrv">github</a>
+        <span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/chakradhaarrv/">linkedin</a>
+      </p>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 4.5rem;
+  }
+
+  .intro h1 {
+    margin-bottom: 1.4rem;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  .section {
+    margin-bottom: 3.8rem;
+  }
+
+  .section .label {
+    margin: 0 0 1.4rem;
+  }
+
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .entries--compact {
+    gap: 0.6rem;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 1.2rem;
+    align-items: baseline;
+  }
+
+  .entry-date {
+    white-space: nowrap;
+  }
+
+  .entry-note {
+    grid-column: 2;
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: var(--measure);
+  }
+
+  .placeholder {
+    color: var(--muted);
+    font-style: italic;
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  .foot {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .foot .label {
+    margin: 0 0 0.8rem;
+  }
+
+  .links {
+    margin: 0;
+  }
+
+  .sep {
+    color: var(--muted-soft);
+    margin: 0 0.45rem;
+  }
+
+  @media (max-width: 560px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .entry-note {
+      grid-column: 1;
+    }
+  }
+</style>
