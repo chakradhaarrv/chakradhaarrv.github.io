@@ -9,7 +9,6 @@ const posts = defineCollection({
     updated: z.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
-    variant: z.enum(["prose", "spread"]).default("prose"),
   }),
 });
 

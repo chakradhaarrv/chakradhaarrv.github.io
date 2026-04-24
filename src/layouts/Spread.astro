@@ -4,13 +4,15 @@ import Base from "./Base.astro";
 interface Props {
   title: string;
   description?: string;
-  headline: string; // display version of the title (all-caps typically)
-  credit?: string; // small-caps byline, e.g. "CHAKRADHAAR VISWATMULA"
-  kicker?: string; // tiny label above headline, optional
+  headline: string; // display version of the title
+  credit?: string; // small-caps byline, e.g. "ASHWIN VISWATMULA"
+  kicker?: string; // tiny label above credit, optional
   date?: Date;
+  readingTime?: string;
 }
 
-const { title, description, headline, credit, kicker, date } = Astro.props;
+const { title, description, headline, credit, kicker, date, readingTime } =
+  Astro.props;
 
 const dateFmt = date
   ? date
@@ -25,54 +27,57 @@ const dateFmt = date
 
 <Base title={`${title} — Chakradhaar Viswatmula`} description={description} bare>
   <a href="/" class="home-link" aria-label="Home">crv</a>
+  <a href="/writing" class="back-link" aria-label="All writing">← writing</a>
 
-  <main class="spread">
-    <h1 class="headline" aria-label={title}>
-      {headline.split(" ").map((w) => <span class="hw">{w} </span>)}
-    </h1>
+  <article class="spread">
+    <header class="spread-head">
+      <h1 class="headline" aria-label={title}>
+        {headline.split(" ").map((w) => <span class="hw">{w} </span>)}
+      </h1>
 
-    {
-      (credit || dateFmt || kicker) && (
-        <p class="credit">
-          {kicker && <span>{kicker}</span>}
-          {kicker && (credit || dateFmt) && <span class="sep">·</span>}
-          {credit && <span>{credit}</span>}
-          {credit && dateFmt && <span class="sep">·</span>}
-          {dateFmt && <span>{dateFmt}</span>}
-        </p>
-      )
-    }
+      {
+        (credit || dateFmt || kicker || readingTime) && (
+          <p class="credit">
+            {kicker && <span>{kicker}</span>}
+            {kicker && (credit || dateFmt || readingTime) && (
+              <span class="sep">·</span>
+            )}
+            {credit && <span>{credit}</span>}
+            {credit && (dateFmt || readingTime) && <span class="sep">·</span>}
+            {dateFmt && <span>{dateFmt}</span>}
+            {dateFmt && readingTime && <span class="sep">·</span>}
+            {readingTime && <span>{readingTime}</span>}
+          </p>
+        )
+      }
+    </header>
 
     <div class="body">
       <div class="mark" aria-hidden="true">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="g" cx="38%" cy="36%" r="70%">
-              <stop offset="0%" stop-color="#e99a7e" />
-              <stop offset="55%" stop-color="#d97757" />
-              <stop offset="100%" stop-color="#b25c3f" />
+            <radialGradient id="mark-g" cx="38%" cy="36%" r="70%">
+              <stop offset="0%" stop-color="#e99a7e"></stop>
+              <stop offset="55%" stop-color="#d97757"></stop>
+              <stop offset="100%" stop-color="#b25c3f"></stop>
             </radialGradient>
           </defs>
-          <circle cx="60" cy="60" r="54" fill="url(#g)"></circle>
+          <circle cx="60" cy="60" r="54" fill="url(#mark-g)"></circle>
         </svg>
       </div>
       <slot />
     </div>
-  </main>
+
+    <slot name="footer" />
+  </article>
 </Base>
 
 <style>
-  /* ---- bare page chrome ---- */
-  :global(html),
-  :global(body) {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .home-link {
+  /* ---- bare-page corners ---- */
+  .home-link,
+  .back-link {
     position: fixed;
     top: 1.5rem;
-    left: 1.75rem;
     z-index: 5;
     font-family: var(--serif);
     font-size: 1rem;
@@ -82,28 +87,41 @@ const dateFmt = date
     text-decoration: none;
     mix-blend-mode: multiply;
   }
+  .home-link {
+    left: 1.75rem;
+  }
+  .back-link {
+    right: 1.75rem;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
   .home-link:hover {
     color: var(--accent-ink);
+  }
+  .back-link:hover {
+    color: var(--ink);
   }
 
   /* ---- the spread ---- */
   .spread {
     position: relative;
     z-index: 1;
-    height: 100vh;
-    height: 100svh;
-    padding: 4.5rem 4rem 3rem;
-    display: grid;
-    grid-template-rows: auto auto 1fr;
-    row-gap: 1.2rem;
+    padding: 4.5rem 4rem 5rem;
     max-width: 1400px;
     margin: 0 auto;
-    overflow: hidden;
+  }
+
+  .spread-head {
+    margin-bottom: 2rem;
   }
 
   /* ---- headline (oversized, tight-tracked) ---- */
   .headline {
-    margin: 0;
+    margin: 0 0 1.2rem;
     font-family: var(--serif);
     font-weight: 520;
     font-size: clamp(2.2rem, 5.6vw, 4.6rem);
@@ -141,21 +159,21 @@ const dateFmt = date
     position: relative;
     column-count: 2;
     column-gap: 3.2rem;
-    column-fill: auto; /* fill first column before second — pretext-like */
+    /* balance columns so both grow with content — scrollable, not truncated */
+    column-fill: balance;
     font-family: var(--serif);
     font-size: 1.05rem;
-    line-height: 1.55;
+    line-height: 1.6;
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
     color: var(--ink);
-    overflow: hidden; /* viewport-bound truncate, like the original */
   }
 
   .body :global(p) {
     margin: 0 0 1em;
-    orphans: 2;
-    widows: 2;
+    orphans: 3;
+    widows: 3;
   }
 
   .body :global(p:first-of-type)::first-letter {
@@ -178,12 +196,25 @@ const dateFmt = date
     text-decoration-color: var(--accent);
   }
 
+  /* subheads as inline small-caps so they don't break the column flow too hard */
   .body :global(h2) {
     font-family: var(--serif);
-    font-size: 1.05rem;
-    font-weight: 520;
-    letter-spacing: 0.02em;
-    margin: 0.4em 0 0.5em;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 1.4em 0 0.5em;
+    break-after: avoid;
+    color: var(--ink);
+  }
+
+  .body :global(h3) {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 1.6em 0 0.6em;
     break-after: avoid;
   }
 
@@ -191,17 +222,62 @@ const dateFmt = date
   .body :global(ol) {
     margin: 0 0 1em 1.1em;
     padding: 0;
+    text-align: left; /* justified list items look awful */
   }
   .body :global(li) {
-    margin: 0 0 0.25em;
+    margin: 0 0 0.35em;
+  }
+  .body :global(li::marker) {
+    color: var(--muted-soft);
   }
 
-  /* ---- decorative mark that text wraps around ---- */
+  .body :global(blockquote) {
+    text-align: left;
+    margin: 1.2em 0;
+    padding-left: 0.9em;
+    border-left: 2px solid var(--accent);
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .body :global(code) {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: rgba(17, 16, 13, 0.05);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+
+  .body :global(pre) {
+    text-align: left;
+    hyphens: manual;
+    break-inside: avoid;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    background: var(--paper-soft);
+    padding: 0.9rem 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 1em 0;
+  }
+  .body :global(pre code) {
+    background: transparent;
+    padding: 0;
+  }
+
+  .body :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1.6em 0;
+  }
+
+  /* ---- decorative mark that text wraps around (top-right of column 1) ---- */
   .mark {
     float: right;
-    width: clamp(90px, 11vw, 150px);
-    height: clamp(90px, 11vw, 150px);
-    margin: 0.2em -0.2em 0.4em 1.1em;
+    width: clamp(90px, 10vw, 140px);
+    height: clamp(90px, 10vw, 140px);
+    margin: 0.15em -0.1em 0.6em 1.1em;
     shape-outside: circle(50%);
     -webkit-shape-outside: circle(50%);
     filter: drop-shadow(0 24px 34px rgba(140, 86, 52, 0.22));
@@ -212,26 +288,26 @@ const dateFmt = date
     height: 100%;
   }
 
-  /* ---- mobile: collapse to single column, allow scroll ---- */
+  /* ---- mobile: collapse to single column ---- */
   @media (max-width: 760px) {
-    :global(html),
-    :global(body) {
-      overflow: auto;
-    }
     .spread {
-      height: auto;
-      min-height: 100vh;
       padding: 3.5rem 1.5rem 3rem;
     }
     .body {
       column-count: 1;
-      overflow: visible;
       text-align: left;
       hyphens: manual;
+      font-size: 1.02rem;
     }
     .mark {
-      width: 90px;
-      height: 90px;
+      width: 80px;
+      height: 80px;
+    }
+    .back-link {
+      right: 1.25rem;
+    }
+    .home-link {
+      left: 1.25rem;
     }
   }
 </style>

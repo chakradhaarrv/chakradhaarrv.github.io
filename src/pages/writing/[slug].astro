@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import Prose from "../../layouts/Prose.astro";
 import Spread from "../../layouts/Spread.astro";
 import { readingTime } from "../../lib/format";
 
@@ -23,57 +22,46 @@ const all = (await getCollection("posts", ({ data }) => !data.draft)).sort(
 const idx = all.findIndex((p) => p.slug === post.slug);
 const newer = idx > 0 ? all[idx - 1] : null;
 const older = idx < all.length - 1 ? all[idx + 1] : null;
-
-const isSpread = post.data.variant === "spread";
 ---
 
-{
-  isSpread ? (
-    <Spread
-      title={post.data.title}
-      description={post.data.description}
-      headline={post.data.title.toUpperCase()}
-      credit="ASHWIN VISWATMULA"
-      date={post.data.date}
-    >
-      <Content />
-    </Spread>
-  ) : (
-    <Prose
-      title={post.data.title}
-      description={post.data.description}
-      eyebrow="Writing"
-      date={post.data.date}
-      readingTime={rt}
-    >
-      <Content />
+<Spread
+  title={post.data.title}
+  description={post.data.description}
+  headline={post.data.title.toUpperCase()}
+  credit="ASHWIN VISWATMULA"
+  date={post.data.date}
+  readingTime={rt}
+>
+  <Content />
 
-      <nav class="pager" aria-label="Post navigation">
-        {newer ? (
-          <a href={`/writing/${newer.slug}/`} class="pager-link">
-            <span class="label">Newer</span>
-            <span class="title">{newer.data.title}</span>
-          </a>
-        ) : (
-          <span />
-        )}
-        {older ? (
-          <a href={`/writing/${older.slug}/`} class="pager-link pager-right">
-            <span class="label">Older</span>
-            <span class="title">{older.data.title}</span>
-          </a>
-        ) : (
-          <span />
-        )}
-      </nav>
-    </Prose>
-  )
-}
+  <nav slot="footer" class="pager" aria-label="Post navigation">
+    {
+      newer ? (
+        <a href={`/writing/${newer.slug}/`} class="pager-link">
+          <span class="pager-label">Newer</span>
+          <span class="pager-title">{newer.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      older ? (
+        <a href={`/writing/${older.slug}/`} class="pager-link pager-right">
+          <span class="pager-label">Older</span>
+          <span class="pager-title">{older.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+</Spread>
 
 <style>
   .pager {
-    margin-top: 4rem;
-    padding-top: 2rem;
+    margin-top: 3.5rem;
+    padding-top: 1.8rem;
     border-top: 1px solid var(--rule);
     display: flex;
     justify-content: space-between;
@@ -93,7 +81,16 @@ const isSpread = post.data.variant === "spread";
     margin-left: auto;
   }
 
-  .pager-link .title {
+  .pager-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pager-title {
     font-family: var(--serif);
     font-size: 1rem;
     color: var(--ink);
@@ -102,7 +99,7 @@ const isSpread = post.data.variant === "spread";
     text-underline-offset: 3px;
   }
 
-  .pager-link:hover .title {
+  .pager-link:hover .pager-title {
     color: var(--accent-ink);
     text-decoration-color: var(--accent);
   }
